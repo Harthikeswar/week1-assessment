@@ -40,19 +40,17 @@ employees = [
     {"name": "Anitha", "salary": 48000, "city": "Mumbai"},
 ]
 
-# Comprehension, map/lambda, filter
 print("Above 50000:", [e["name"] for e in employees if e["salary"] > 50000])
 raised = list(map(lambda e: {**e, "salary": e["salary"] * 1.1}, employees))
 chennai = list(filter(lambda e: e["city"] == "Chennai", employees))
 print("Chennai:", [e["name"] for e in chennai])
 
-# continue / break
 for s in [30000, 0, 60000, 90000, 75000]:
     if s == 0:
-        continue          # skip salary 0
+        continue         
     if s > 85000:
         print("Stopping at", s)
-        break             # stop after first salary above 85000
+        break            
 
 # Custom exception with try/except/finally
 try:
@@ -62,6 +60,5 @@ except InvalidSalaryError as e:
 finally:
     print("Transaction finished")
 
-# Quick demos
-print(bonus(50000, 0.1, 500, 200, cap=5500))   # 5500
+print(bonus(50000, 0.1, 500, 200, cap=5500))   
 print(Manager("Asha", 80000, 5).get_details())
